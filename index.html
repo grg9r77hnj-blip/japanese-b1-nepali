@@ -27,7 +27,7 @@ form{max-width:560px}fieldset{border:0;padding:0;margin:0 0 22px}legend,.lab{fon
 .opts label{display:flex;gap:10px;align-items:center;background:#651a3e;border-radius:10px;padding:12px 14px;min-height:48px;cursor:pointer}
 .opts input{width:20px;height:20px;accent-color:var(--gold);flex:none;margin:0}
 input[type=email]{width:100%;font:inherit;padding:13px 14px;border:0;border-radius:10px;background:var(--white);color:var(--ink);margin-bottom:22px}
-.sign button{background:var(--gold);color:var(--ink)}.small{font-size:15px;margin-top:16px}#msg{font-weight:700;color:var(--gold);min-height:1.7em;margin-top:14px}
+.sign button{background:var(--gold);color:var(--ink)}.small{font-size:15px;margin-top:16px}#lang{background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:16px;padding:10px 18px 8px;margin-bottom:22px}#msg{font-weight:700;color:var(--gold);min-height:1.7em;margin-top:14px}
 .hp{position:absolute;left:-9999px}
 a{color:inherit}li{margin-bottom:8px}ul{padding-left:1.2em;margin:0}
 @media(max-width:760px){.top .in{grid-template-columns:1fr;gap:32px}.score{height:270px}}
@@ -36,65 +36,74 @@ a{color:inherit}li{margin-bottom:8px}ul{padding-left:1.2em;margin:0}
 <body>
 <header class="band top"><div class="in">
   <div>
-    <h1>N3 पास भए पनि B1 नहुन सक्छ</h1>
-    <p>२०२७ अप्रिल १ देखि हालेको PR निवेदनमा जापानी भाषा B1 स्तर पनि हेरिन्छ। हामी त्यसको तयारी नेपाली भाषामै गराउने एप बनाउने सोचमा छौँ।</p>
-    <a class="btn" href="#join">सूचीमा नाम लेखाउनुहोस्</a>
+    <button type="button" id="lang" lang="en">English</button>
+    <h1 data-en="You can pass N3 and still not have B1">N3 पास भए पनि B1 नहुन सक्छ</h1>
+    <p data-en="For permanent residency (PR) applications made from 1 April 2027, Japan also looks at B1-level Japanese. We are thinking of building an app that prepares you for it, explained in plain English.">२०२७ अप्रिल १ देखि हालेको PR निवेदनमा जापानी भाषा B1 स्तर पनि हेरिन्छ। हामी त्यसको तयारी नेपाली भाषामै गराउने एप बनाउने सोचमा छौँ।</p>
+    <a class="btn" href="#join" data-en="Join the list">सूचीमा नाम लेखाउनुहोस्</a>
   </div>
-  <div class="score" role="img" aria-label="JLPT N3: ९५ अङ्कमा पास, १०४ अङ्कमा B1, जम्मा १८०">
+  <div class="score" role="img" id="score" aria-label="JLPT N3: ९५ अङ्कमा पास, १०४ अङ्कमा B1, जम्मा १८०">
     <div class="tube"><i></i><b></b></div>
-    <div class="marks"><div style="bottom:57.8%"><strong>१०४</strong>N3 मा B1</div><div style="bottom:36%"><strong>९५</strong>N3 पास, तर A2</div></div>
+    <div class="marks"><div style="bottom:57.8%"><strong data-en="104">१०४</strong><span data-en="B1 on N3">N3 मा B1</span></div><div style="bottom:36%"><strong data-en="95">९५</strong><span data-en="N3 pass, but A2">N3 पास, तर A2</span></div></div>
   </div>
 </div></header>
 <section class="band"><div class="in">
-  <h2>एपमा के हुनेछ?</h2>
+  <h2 data-en="What would be in the app?">एपमा के हुनेछ?</h2>
   <ul>
-    <li>N3 र N2 स्तरका मौलिक अभ्यास प्रश्न, नेपालीमा व्याख्यासहित</li>
-    <li>१०४ अङ्क पुग्न कति बाँकी छ भन्ने अनुमान</li>
-    <li>जापानका नियम र दैनिक जीवनसम्बन्धी क्विज</li>
+    <li data-en="Original N3 and N2 practice questions, explained in English">N3 र N2 स्तरका मौलिक अभ्यास प्रश्न, नेपालीमा व्याख्यासहित</li>
+    <li data-en="An estimate of how far you are from 104 points">१०४ अङ्क पुग्न कति बाँकी छ भन्ने अनुमान</li>
+    <li data-en="A quiz on rules and daily life in Japan">जापानका नियम र दैनिक जीवनसम्बन्धी क्विज</li>
   </ul>
-  <p style="margin-top:16px">एप अझै बनेको छैन। पर्याप्त साथीहरूलाई चाहिएको देखिए मात्र बनाउनेछौँ।</p>
+  <p style="margin-top:16px" data-en="The app does not exist yet. We will only build it if enough people want it.">एप अझै बनेको छैन। पर्याप्त साथीहरूलाई चाहिएको देखिए मात्र बनाउनेछौँ।</p>
 </div></section>
 <section class="band sign" id="join"><div class="in">
-  <h2>तपाईंलाई यो चाहिन्छ?</h2>
+  <h2 data-en="Do you want this?">तपाईंलाई यो चाहिन्छ?</h2>
   <form id="f">
-    <fieldset><legend>तपाईंको लक्ष्य</legend><div class="opts">
+    <fieldset><legend data-en="Your goal">तपाईंको लक्ष्य</legend><div class="opts">
       <label><input type="radio" name="goal" value="pr" required>PR</label><label><input type="radio" name="goal" value="n3">JLPT N3</label>
-      <label><input type="radio" name="goal" value="n2">JLPT N2</label><label><input type="radio" name="goal" value="other">अन्य</label></div></fieldset>
-    <fieldset><legend>महिनाको कति तिर्न ठीक लाग्छ?</legend><div class="opts">
-      <label><input type="radio" name="price" value="0" required>निःशुल्क भए मात्र</label><label><input type="radio" name="price" value="300">¥300 सम्म</label>
-      <label><input type="radio" name="price" value="600">¥600 सम्म</label><label><input type="radio" name="price" value="1000">¥1,000 सम्म</label></div></fieldset>
-    <label class="lab" for="email">इमेल</label>
+      <label><input type="radio" name="goal" value="n2">JLPT N2</label><label><input type="radio" name="goal" value="other"><span data-en="Other">अन्य</span></label></div></fieldset>
+    <fieldset><legend data-en="How much would you pay per month?">महिनाको कति तिर्न ठीक लाग्छ?</legend><div class="opts">
+      <label><input type="radio" name="price" value="0" required><span data-en="Only if it is free">निःशुल्क भए मात्र</span></label><label><input type="radio" name="price" value="300"><span data-en="Up to ¥300">¥300 सम्म</span></label>
+      <label><input type="radio" name="price" value="600"><span data-en="Up to ¥600">¥600 सम्म</span></label><label><input type="radio" name="price" value="1000"><span data-en="Up to ¥1,000">¥1,000 सम्म</span></label></div></fieldset>
+    <label class="lab" for="email" data-en="Email">इमेल</label>
     <input type="email" id="email" name="email" autocomplete="email" maxlength="254" required placeholder="name@example.com">
     <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <button id="go">नाम लेखाउनुहोस्</button>
+    <button id="go" data-en="Join the list">नाम लेखाउनुहोस्</button>
     <p id="msg" role="status"></p>
-    <p class="small">इमेल यो एपको खबर दिन मात्र प्रयोग हुन्छ, अरूलाई दिइँदैन। अहिले पैसा लाग्दैन। हटाउन चाहे <a href="mailto:medijapanapp@gmail.com">medijapanapp@gmail.com</a> मा लेख्नुहोस्।</p>
+    <p class="small"><span data-en="We use your email only for news about this app and never share it. Nothing to pay now. To be removed, write to">इमेल यो एपको खबर दिन मात्र प्रयोग हुन्छ, अरूलाई दिइँदैन। अहिले पैसा लाग्दैन। हटाउन चाहे</span> <a href="mailto:medijapanapp@gmail.com">medijapanapp@gmail.com</a><span data-en="."> मा लेख्नुहोस्।</span></p>
   </form>
 </div></section>
 <footer class="band"><div class="in">
-  <h2>जानकारीको स्रोत</h2>
+  <h2 data-en="Sources">जानकारीको स्रोत</h2>
   <ul>
-    <li><a href="https://www.moj.go.jp/isa/10_00279.html">जापान अध्यागमन (ISA): PR निर्देशिका</a></li>
-    <li><a href="https://www.jpf.go.jp/j/project/japanese/teach/tsushin/news/202601.html">Japan Foundation: JLPT अङ्क र CEFR स्तर</a></li>
-    <li><a href="https://www.moj.go.jp/isa/support/portal/guidebook_all.html">सरकारी गाइडबुक, नेपालीमा निःशुल्क</a></li>
+    <li><a href="https://www.moj.go.jp/isa/10_00279.html" data-en="Immigration Services Agency (ISA): PR guideline">जापान अध्यागमन (ISA): PR निर्देशिका</a></li>
+    <li><a href="https://www.jpf.go.jp/j/project/japanese/teach/tsushin/news/202601.html" data-en="Japan Foundation: JLPT scores and CEFR levels">Japan Foundation: JLPT अङ्क र CEFR स्तर</a></li>
+    <li><a href="https://www.moj.go.jp/isa/support/portal/guidebook_all.html" data-en="Official Life and Work Guidebook, free in several languages">सरकारी गाइडबुक, नेपालीमा निःशुल्क</a></li>
   </ul>
-  <p class="small">PR का लागि कुन परीक्षा मान्ने, निर्देशिकामा अझै तोकिएको छैन। केही मानिसलाई भाषाको बुँदामा छुट छ। हामी सरकार वा JLPT सँग सम्बन्धित छैनौँ। यो कानुनी सल्लाह होइन।</p>
+  <p class="small" data-en="The guideline does not yet say which exams count for PR. Some people are exempt from the language point. We are not connected to the government or the JLPT. This is not legal advice.">PR का लागि कुन परीक्षा मान्ने, निर्देशिकामा अझै तोकिएको छैन। केही मानिसलाई भाषाको बुँदामा छुट छ। हामी सरकार वा JLPT सँग सम्बन्धित छैनौँ। यो कानुनी सल्लाह होइन।</p>
 </div></footer>
 <script>
 {
 const URL_="https://vdqujnmafjrekqwbgvnt.supabase.co",KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZkcXVqbm1hZmpyZWtxd2Jndm50Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQxNzY1NzgsImV4cCI6MjA5OTc1MjU3OH0.GUsyZ-LPe_40Gl5H5WSuZw_cEZ3qa4O-fxJnGsrT9eg";
 const f=document.getElementById('f'),msg=document.getElementById('msg'),go=document.getElementById('go');
-const s=new URLSearchParams(location.search).get('s')||'',source=/^[a-z0-9_-]{1,20}$/.test(s)?s:'direct';
-const done='धन्यवाद! तपाईंको नाम सूचीमा चढ्यो।';
+const s=new URLSearchParams(location.search).get('s')||'',from=/^[a-z0-9_-]{1,17}$/.test(s)?s:'direct';
+const T={ne:{title:document.title,score:document.getElementById('score').getAttribute('aria-label'),other:'English',done:'धन्यवाद! तपाईंको नाम सूचीमा चढ्यो।',wait:'पठाउँदै…',fail:'पठाउन सकिएन। एकछिनपछि फेरि प्रयास गर्नुहोस्।'},
+en:{title:'Japanese B1, explained in English',score:'JLPT N3: 95 points to pass, 104 points for B1, out of 180',other:'नेपाली',done:'Thank you! You are on the list.',wait:'Sending…',fail:'That did not go through. Please try again in a moment.'}};
+const parts=[...document.querySelectorAll('[data-en]')].map(e=>[e,e.textContent,e.dataset.en]),sw=document.getElementById('lang');
+let lang='ne';
+function show(l){lang=l;document.documentElement.lang=l;document.title=T[l].title;document.getElementById('score').setAttribute('aria-label',T[l].score);
+  for(const[e,ne,en]of parts)e.textContent=l==='en'?en:ne;
+  sw.textContent=T[l].other;sw.lang=l==='en'?'ne':'en';msg.textContent=''}
+sw.addEventListener('click',()=>{const l=lang==='en'?'ne':'en';show(l);const u=new URL(location);l==='en'?u.searchParams.set('l','en'):u.searchParams.delete('l');history.replaceState(null,'',u)});
+if(new URLSearchParams(location.search).get('l')==='en')show('en');
 f.addEventListener('submit',async e=>{
   e.preventDefault();const d=new FormData(f);
-  if(d.get('website')){msg.textContent=done;return}
-  go.disabled=true;msg.textContent='पठाउँदै…';
+  if(d.get('website')){msg.textContent=T[lang].done;return}
+  go.disabled=true;msg.textContent=T[lang].wait;
   try{
     const r=await fetch(URL_+'/rest/v1/b1_waitlist',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
-      body:JSON.stringify({email:d.get('email').trim(),goal:d.get('goal'),price:+d.get('price'),source})});
-    if(!r.ok)throw 0;f.reset();msg.textContent=done;
-  }catch{msg.textContent='पठाउन सकिएन। एकछिनपछि फेरि प्रयास गर्नुहोस्।'}
+      body:JSON.stringify({email:d.get('email').trim(),goal:d.get('goal'),price:+d.get('price'),source:from+(lang==='en'?'-en':'')})});
+    if(!r.ok)throw 0;f.reset();msg.textContent=T[lang].done;
+  }catch{msg.textContent=T[lang].fail}
   go.disabled=false;
 });
 }
